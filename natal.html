@@ -1,679 +1,150 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#092b1d">
-<title>Natal Santa Luzia</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Mundo Santa Luzia Tomates</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #071c14;
-  color: white;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-main {
-  min-height: 100vh;
-  background:
-    linear-gradient(rgba(0,15,9,.24), rgba(0,15,9,.65)),
-    url("https://raw.githubusercontent.com/santaluziatomates-dotcom/Santa-Luzia-Central/4af0c3b030bfd051e2900b79bd80f200f3547ada/6048CD27-02C1-45BB-ADF6-D211AD3CDEC1.png");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  padding: 15px 12px 25px;
-  position: relative;
-}
-
-header {
-  text-align: center;
-  position: relative;
-  z-index: 3;
-  padding: 10px 0;
-  text-shadow: 0 2px 8px #000;
-}
-
-.selo {
-  display: inline-block;
-  background: rgba(5,40,25,.8);
-  border: 1px solid rgba(255,255,255,.3);
-  color: #f3dba3;
-  border-radius: 30px;
-  padding: 7px 15px;
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
-h1 {
-  font-family: Georgia, serif;
-  color: #fff0c9;
-  font-size: clamp(27px, 7vw, 38px);
-  margin-top: 9px;
-}
-
-header p {
-  font-size: 12px;
-  margin-top: 5px;
-  color: #fff2db;
-}
-
-/* CENÁRIO */
-
-.cenario {
-  width: 100%;
-  max-width: 550px;
-  height: min(53vh, 430px);
-  min-height: 310px;
-  margin: 5px auto 0;
-  position: relative;
-  z-index: 2;
-}
-
-/* MASCOTE */
-
-.mascote-area {
-  position: absolute;
-  bottom: 0;
-  left: 5%;
-  width: min(45%, 225px);
-  height: 88%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 3;
-  animation: flutuar 3s ease-in-out infinite;
-}
-
-@keyframes flutuar {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-
-.sprite {
-  width: 100%;
-  height: 100%;
-  background-image: url("https://raw.githubusercontent.com/santaluziatomates-dotcom/Santa-Luzia-Central/d5a3254796ea7fb00aa567149e4b3818e3b059c3/Background%20Eraser.png");
-  background-size: 400% 200%;
-  background-repeat: no-repeat;
-  background-position: 0% 0%;
-}
-
-/* ÁRVORE INTERATIVA */
-
-.arvore-area {
-  position: absolute;
-  right: 3%;
-  bottom: 4%;
-  width: 42%;
-  max-width: 205px;
-  text-align: center;
-  cursor: pointer;
-  z-index: 2;
-  filter: drop-shadow(0 5px 8px rgba(0,0,0,.35));
-}
-
-.arvore {
-  font-size: clamp(85px, 24vw, 135px);
-  line-height: 1.1;
-  animation: brilho 2s ease-in-out infinite alternate;
-}
-
-@keyframes brilho {
-  from { filter: brightness(.9); }
-  to { filter: brightness(1.3); }
-}
-
-.presentes {
-  font-size: 25px;
-  margin-top: -5px;
-}
-
-.arvore-legenda {
-  display: inline-block;
-  background: rgba(5,35,20,.8);
-  border: 1px solid rgba(255,255,255,.25);
-  border-radius: 20px;
-  padding: 5px 10px;
-  margin-top: 5px;
-  font-size: 10px;
-  color: #ffe6ac;
-}
-
-/* CAIXA DE CONVERSA */
-
-.conversa {
-  width: 100%;
-  max-width: 480px;
-  margin: 10px auto 0;
-  background: rgba(5,32,21,.94);
-  border: 1px solid rgba(255,255,255,.25);
-  border-radius: 18px;
-  padding: 18px;
-  box-shadow: 0 8px 25px rgba(0,0,0,.35);
-  position: relative;
-  z-index: 4;
-}
-
-.nome-personagem {
-  color: #f5dca2;
-  font-family: Georgia, serif;
-  font-size: 18px;
-  margin-bottom: 8px;
-}
-
-#falaTexto {
-  font-size: 13px;
-  line-height: 1.65;
-  min-height: 65px;
-  color: #fff;
-}
-
-.indicacao {
-  color: #e6d5ae;
-  font-size: 10px;
-  margin-top: 10px;
-  opacity: .85;
-}
-
-/* HISTÓRIAS */
-
-.historias {
-  width: 100%;
-  max-width: 480px;
-  margin: 13px auto 0;
-  position: relative;
-  z-index: 4;
-}
-
-.historias h2 {
-  font-family: Georgia, serif;
-  color: #ffe7b3;
-  font-size: 17px;
-  margin-bottom: 10px;
-  text-align: center;
-}
-
-.lista-historias {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-button {
-  border: none;
-  cursor: pointer;
-  font-weight: bold;
-  border-radius: 11px;
-  padding: 12px 9px;
-  font-size: 11px;
-  transition: .2s;
-}
-
-button:active {
-  transform: scale(.96);
-}
-
-.historia-btn {
-  background: rgba(5,40,25,.91);
-  color: #fff1d2;
-  border: 1px solid rgba(255,255,255,.22);
-}
-
-.historia-btn.ativa {
-  background: #d4b56e;
-  color: #173321;
-}
-
-.acoes {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.acao {
-  flex: 1;
-  background: #e2c486;
-  color: #193321;
-}
-
-.parar {
-  flex: 1;
-  background: rgba(255,255,255,.15);
-  color: white;
-  border: 1px solid rgba(255,255,255,.2);
-}
-
-.rodape {
-  text-align: center;
-  margin-top: 17px;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #fff0d2;
-  position: relative;
-  z-index: 3;
-}
-
-/* NEVE */
-
-.floco {
-  position: fixed;
-  top: -20px;
-  z-index: 5;
-  color: white;
-  pointer-events: none;
-  text-shadow: 0 0 8px white;
-  animation: cair linear forwards;
-}
-
-@keyframes cair {
-  to {
-    transform: translateY(110vh) rotate(360deg);
-    opacity: .1;
-  }
-}
-
-/* EFEITO DA ÁRVORE */
-
-.arvore-area.ligada .arvore {
-  animation: festa .7s ease-in-out infinite alternate;
-}
-
-@keyframes festa {
-  from { transform: scale(1); }
-  to { transform: scale(1.09); }
-}
-
-@media(max-width:380px) {
-  .cenario {
-    height: 330px;
-  }
-
-  .mascote-area {
-    left: 1%;
-    width: 46%;
-  }
-
-  .arvore-area {
-    right: 0;
-    width: 44%;
-  }
-
-  .conversa {
-    padding: 14px;
-  }
-}
+:root{--creme:#f8e5c2;--ouro:#e9b43a;--noite:#010f09}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--noite);color:var(--creme);font-family:Georgia,'Times New Roman',serif;overscroll-behavior:none}
+.tela{position:fixed;inset:0;transition:opacity .7s}
+.off{opacity:0;pointer-events:none}
+#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+/* entrada */
+#entrada{z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:max(30px,env(safe-area-inset-top)) 20px max(40px,env(safe-area-inset-bottom))}
+#entrada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+#entrada::before{content:"";position:absolute;inset:0;background:linear-gradient(#010f09cc,transparent 35%,transparent 55%,#010f09dd);z-index:-1}
+#entrada img{width:100px;filter:drop-shadow(0 0 18px #e9b43acc)}
+h1{font-size:2.2rem;line-height:1.1;color:#fff3d6;text-shadow:0 2px 14px #000,0 0 26px #e9b43a99;margin-top:8px}
+#entrada p{font-style:italic;margin-top:6px;text-shadow:0 2px 8px #000}
+.entrar{background:var(--ouro);color:#2a1a08;border:0;border-radius:99px;padding:16px 30px;font:700 1.1rem Georgia,serif;box-shadow:0 0 34px #e9b43acc;animation:respira 2.2s infinite}
+@keyframes respira{50%{transform:scale(1.07)}}
+/* mundo */
+#hub{z-index:10;overflow:hidden;touch-action:none;cursor:grab}
+#mundo{position:absolute;left:0;top:0;will-change:transform}
+#mundo video{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.ponto{position:absolute;transform:translate(-50%,-50%);background:none;border:0;color:#fff;text-align:center;font:700 .85rem Georgia,serif;text-shadow:0 2px 8px #000}
+.ponto i{display:block;width:46px;height:46px;margin:0 auto 4px;border-radius:50%;background:radial-gradient(circle,#fff8d8 0 18%,#ffd36a88 40%,transparent 70%);box-shadow:0 0 22px #ffd36a;animation:pulsa 2s infinite}
+.ponto span{background:#010f09b3;border:1px solid #e9b43a99;border-radius:99px;padding:3px 11px;white-space:nowrap}
+@keyframes pulsa{50%{transform:scale(1.35);opacity:.65}}
+.dica{position:fixed;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));text-align:center;z-index:12;font-style:italic;text-shadow:0 2px 8px #000;pointer-events:none;transition:opacity 1s}
+/* cena */
+#cena{z-index:20;background:#000}
+#cena .fundo{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#0b4d2e,#010f09)}
+#vc{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);width:100%;max-height:100%;object-fit:contain}
+#vc.alto{top:0;transform:none;height:100%;object-fit:cover}
+#titulo{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));text-align:center;z-index:3;padding:0 16px}
+#titulo h2{font-size:1.5rem;color:#fff3d6;text-shadow:0 2px 14px #000}
+.mini{background:#010f09b3;color:var(--creme);border:1px solid #e9b43a99;border-radius:99px;padding:9px 16px;font:700 .9rem Georgia,serif;margin-top:10px}
+/* HUD */
+#hud{position:fixed;left:0;right:0;top:0;z-index:45;display:flex;justify-content:space-between;align-items:center;padding:max(12px,env(safe-area-inset-top)) 14px 0;pointer-events:none}
+#hud button,#hud img{pointer-events:auto}
+#hud img{width:46px;filter:drop-shadow(0 0 10px #e9b43aaa)}
+#hud button{background:#010f09b3;color:var(--creme);border:1px solid #e9b43a99;border-radius:99px;padding:9px 15px;font:700 .9rem Georgia,serif;transition:opacity .4s}
+/* carta */
+#carta{position:fixed;inset:0;z-index:48;background:#010f09d9;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .6s}
+.papel{max-width:480px;max-height:100%;overflow:auto;background:linear-gradient(#f8e5c2,#ecd3a3);color:#3a2410;border-radius:6px;padding:26px 22px;box-shadow:0 14px 40px #000c,inset 0 0 40px #b8892f55}
+.papel h3{text-align:center;color:#6a3a12;margin-bottom:12px}
+.papel p{margin-bottom:12px}.ass{text-align:right;font-style:italic;color:#6a3a12}
+#hud button.off{pointer-events:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.entrar,.ponto i{animation:none}}
 </style>
 </head>
-
 <body>
+<canvas id="neve" aria-hidden="true"></canvas>
 
-<main>
+<div id="hud"><img src="logo.png" alt="Santa Luzia Tomates"><button id="voltar" class="off">‹ Voltar ao salão</button></div>
 
-<header>
-  <div class="selo">SANTA LUZIA APRESENTA</div>
-  <h1>Nosso Natal 🎄</h1>
-  <p>Uma visita especial à nossa casa de Natal</p>
-</header>
-
-<section class="cenario">
-
-  <!-- MASCOTE -->
-  <div class="mascote-area" id="mascoteArea" onclick="conversar()">
-    <div class="sprite" id="sprite"></div>
+<main id="hub" class="tela off" aria-label="Salão de Natal da Santa Luzia Tomates">
+  <div id="mundo">
+    <video src="gemini_generated_video_48372D1D.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+    <button class="ponto" data-id="noelsala" style="left:22%;top:68%"><i></i><span>Lareira</span></button>
+    <button class="ponto" data-id="arvore" style="left:47%;top:36%"><i></i><span>Árvore mágica</span></button>
+    <button class="ponto" data-id="santa" style="left:79%;top:42%"><i></i><span>Santa Luzia</span></button>
+    <button class="ponto" data-id="recado" style="left:89%;top:76%"><i></i><span>Presentes</span></button>
   </div>
-
-  <!-- ÁRVORE -->
-  <div class="arvore-area" id="arvoreArea" onclick="historiaArvore()">
-    <div class="arvore">🎄</div>
-    <div class="presentes">🎁 🎁 🎁</div>
-    <div class="arvore-legenda">TOQUE NA ÁRVORE</div>
-  </div>
-
-</section>
-
-<!-- CONVERSA -->
-
-<section class="conversa">
-  <div class="nome-personagem">❤️ Nossa anfitriã</div>
-
-  <p id="falaTexto">
-    Oii! Seja muito bem-vindo à nossa casa de Natal!
-    Eu estava esperando por você! Toque em mim ou escolha
-    uma das histórias para começarmos nossa viagem natalina.
-  </p>
-
-  <div class="indicacao" id="indicacao">
-    Toque na mascote para conversar comigo.
-  </div>
-</section>
-
-<!-- HISTÓRIAS -->
-
-<section class="historias">
-  <h2>✨ Vamos descobrir histórias de Natal?</h2>
-
-  <div class="lista-historias">
-
-    <button class="historia-btn" onclick="contarHistoria(0)">
-      ✨ O nascimento de Jesus
-    </button>
-
-    <button class="historia-btn" onclick="contarHistoria(1)">
-      🎅 A história do Papai Noel
-    </button>
-
-    <button class="historia-btn" onclick="contarHistoria(2)">
-      ⭐ A estrela de Belém
-    </button>
-
-    <button class="historia-btn" onclick="contarHistoria(3)">
-      ❤️ O verdadeiro espírito do Natal
-    </button>
-
-    <button class="historia-btn" onclick="contarHistoria(4)">
-      🎄 Uma mensagem da Santa Luzia
-    </button>
-
-    <button class="historia-btn" onclick="historiaArvore()">
-      🎁 O segredo da árvore
-    </button>
-
-  </div>
-
-  <div class="acoes">
-    <button class="acao" onclick="ouvirAtual()">
-      🔊 OUVIR NOVAMENTE
-    </button>
-
-    <button class="parar" onclick="pararFala()">
-      ⏹ PARAR
-    </button>
-  </div>
-</section>
-
-<footer class="rodape">
-  SANTA LUZIA • NATAL 2026
-</footer>
-
 </main>
+<p class="dica off" id="dica">Arraste para olhar ao redor e toque nas luzes</p>
+
+<section id="cena" class="tela off" aria-live="polite">
+  <div class="fundo" id="fundo"></div>
+  <video id="vc" loop playsinline></video>
+  <div id="titulo"><h2 id="tt"></h2><button class="mini off" id="lerCarta">📜 Ler a mensagem</button></div>
+</section>
+
+<div id="carta" class="off" role="dialog" aria-label="Mensagem da Santa Luzia">
+  <div class="papel">
+    <h3>Mensagem de Natal da Santa Luzia</h3>
+    <p>Meus queridos motoristas, o Natal chegou pela estrada, e eu quis estar aqui para agradecer a cada um de vocês.</p>
+    <p>Cada quilômetro que vocês rodam leva mais do que carga. Leva trabalho honesto, cuidado e o sabor que vem da terra.</p>
+    <p>Que a luz desta árvore ilumine o seu caminho, que nunca falte pão na mesa nem tomate no prato, e que depois de cada viagem exista um lugar quente esperando por vocês.</p>
+    <p class="ass">Feliz Natal, família Santa Luzia.<br>Eu abençoo cada entrega. 🍅</p>
+    <button class="mini" id="fechaCarta" style="color:#3a2410;background:#e9b43a;display:block;margin:6px auto 0">Fechar</button>
+  </div>
+</div>
+
+<div id="entrada" class="tela">
+  <video src="gemini_generated_video_C884A931.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div><img src="logo.png" alt="Santa Luzia Tomates"><h1>Mundo de Natal<br>Santa Luzia Tomates</h1><p>Um Natal que vem da terra</p></div>
+  <button class="entrar" id="entrar">Entrar no Natal</button>
+</div>
 
 <script>
+var $=function(i){return document.getElementById(i)};
+var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var hub=$('hub'),mundo=$('mundo'),hv=mundo.querySelector('video'),vc=$('vc');
+var cenas={
+  noelsala:{v:'gemini_generated_video_A325E51D',t:'O Papai Noel chegou',alto:0},
+  arvore:{v:'gemini_generated_video_C884A931',t:'A árvore mágica',alto:1},
+  santa:{v:'authenticated_video_f5121bb679edf0f9092f33444425d381e8cf18e85f14066dae5c796ace5535fc',t:'A mensagem da Santa Luzia',alto:0,carta:1},
+  recado:{v:'gemini_generated_video_9D899ECC',t:'Um recado do Papai Noel',alto:1}
+};
 
-/* POSIÇÕES DA MASCOTE */
+// Mundo: vídeo maior que a tela, dá pra arrastar e olhar ao redor
+var W=0,Hh=0,x=0,min=0;
+function medir(){var iw=innerWidth,ih=innerHeight;W=Math.max(iw,ih*16/9);Hh=W*9/16;
+  mundo.style.width=W+'px';mundo.style.height=Hh+'px';min=Math.min(0,iw-W);
+  if(!x||x<min)x=min/2;mundo.style.transform='translate3d('+x+'px,'+((ih-Hh)/2)+'px,0)'}
+function mover(nx){x=Math.max(min,Math.min(0,nx));mundo.style.transform='translate3d('+x+'px,'+((innerHeight-Hh)/2)+'px,0)'}
+medir();addEventListener('resize',medir);
+var d0=null,x0=0,arrastou=false;
+hub.addEventListener('pointerdown',function(e){d0=e.clientX;x0=x;arrastou=false});
+addEventListener('pointermove',function(e){if(d0===null)return;var dx=e.clientX-d0;if(Math.abs(dx)>6)arrastou=true;mover(x0+dx)});
+addEventListener('pointerup',function(){d0=null});
+mundo.querySelectorAll('.ponto').forEach(function(b){b.addEventListener('click',function(){if(!arrastou)abrir(b.dataset.id)})});
 
-const sprite = document.getElementById("sprite");
-const falaTexto = document.getElementById("falaTexto");
-const indicacao = document.getElementById("indicacao");
-const mascoteArea = document.getElementById("mascoteArea");
+// Entrar no mundo
+$('entrar').onclick=function(){
+  $('entrada').classList.add('off');hub.classList.remove('off');$('dica').classList.remove('off');$('voltar').classList.add('off');
+  setTimeout(function(){$('dica').style.opacity=0},6000);
+  var p=hv.play();if(p&&p.catch)p.catch(function(){});
+};
 
-const poses = [
-  [0, 0],
-  [33.333, 0],
-  [66.666, 0],
-  [100, 0],
-  [0, 100],
-  [33.333, 100],
-  [66.666, 100],
-  [100, 100]
-];
-
-function mostrarPose(numero) {
-  const p = poses[numero];
-
-  sprite.style.backgroundPosition =
-    p[0] + "% " + p[1] + "%";
+// Cenas
+function abrir(id){
+  var c=cenas[id];hv.pause();
+    vc.className=c.alto?'alto':'';vc.src=c.v+'.mp4';vc.muted=false;
+  var p=vc.play();if(p&&p.catch)p.catch(function(){vc.muted=true;vc.play()});
+  $('tt').textContent=c.t;$('lerCarta').classList.toggle('off',!c.carta);
+  $('cena').classList.remove('off');$('voltar').classList.remove('off');$('dica').classList.add('off');
 }
-
-let animacao = null;
-let falaAtual = "";
-let indice = 0;
-
-function iniciarGestos() {
-  pararGestos();
-
-  const sequencia = [
-    1, 0, 1, 0,
-    2, 3, 2, 3,
-    4, 5, 4, 6,
-    2, 3, 7
-  ];
-
-  indice = 0;
-
-  function proximo() {
-    mostrarPose(sequencia[indice]);
-
-    indice++;
-
-    if (indice >= sequencia.length) {
-      indice = 0;
-    }
-
-    animacao = setTimeout(proximo, 1100);
-  }
-
-  proximo();
-}
-
-function pararGestos() {
-  clearTimeout(animacao);
-  mostrarPose(0);
-}
-
-/* CONTEÚDO DAS HISTÓRIAS */
-
-const historias = [
-
-`Você sabia que o Natal celebra uma das histórias mais especiais da humanidade?
-
-Há mais de dois mil anos, em Belém, nasceu Jesus Cristo. Segundo a narrativa bíblica, Maria e José encontraram um lugar simples para receber o menino Jesus.
-
-Não foi em um palácio, nem cercado de riquezas. Ele nasceu em humildade, trazendo uma mensagem de amor, esperança, paz e salvação.
-
-É por isso que, para milhões de pessoas, o Natal vai muito além de presentes e decorações.
-
-É um momento para lembrar o nascimento de Jesus e tudo aquilo que sua mensagem representa.
-
-Que essa luz nunca deixe de brilhar em nossos corações!`,
-
-`Você já conhece a história por trás do Papai Noel?
-
-Uma das inspirações para essa figura foi São Nicolau, um bispo que viveu há muitos séculos e ficou conhecido pelas histórias de generosidade e ajuda aos necessitados.
-
-Com o passar do tempo, sua história se misturou a diferentes tradições de Natal.
-
-Assim nasceu a figura que conhecemos hoje: o bom velhinho de roupa vermelha, barba branca, trenó e sacola de presentes.
-
-Mas existe uma coisa muito bonita nessa tradição: a alegria de presentear, compartilhar e fazer alguém sorrir.
-
-Porque o melhor presente também pode ser um gesto de carinho!`,
-
-`Olhe para o céu e imagine uma estrela brilhando de uma maneira especial...
-
-Na narrativa bíblica, uma estrela guiou os sábios do Oriente até o lugar onde Jesus havia nascido.
-
-Eles seguiram aquela luz, viajaram e chegaram até o menino Jesus, levando presentes.
-
-A estrela de Belém se tornou um dos símbolos mais conhecidos do Natal.
-
-E sabe de uma coisa? Talvez cada um de nós também possa ser uma pequena luz na vida de alguém.
-
-Com uma palavra boa, uma ajuda ou um abraço, podemos iluminar o caminho de outra pessoa!`,
-
-`O Natal tem luzes, árvores, músicas, comidas gostosas e presentes...
-
-Mas será que tudo isso é o que realmente faz o Natal ser especial?
-
-Pense comigo: uma família reunida, uma amizade verdadeira, alguém que estava distante voltando para casa, uma pessoa recebendo carinho...
-
-São momentos que não cabem em uma caixa de presente.
-
-O verdadeiro espírito do Natal está no amor, na generosidade, no perdão e na união.
-
-Que a gente nunca se esqueça de valorizar quem caminha ao nosso lado!`,
-
-`Agora eu quero deixar uma mensagem muito especial para todos que fazem parte da família Santa Luzia.
-
-Neste ano, compartilhamos viagens, desafios, amizades, conquistas e muitos sonhos.
-
-Cada pessoa que passou pela nossa história deixou um pedacinho de si.
-
-E mesmo que estejamos em lugares diferentes, existe algo que nos une: a vontade de construir algo especial juntos.
-
-Neste Natal, que o nascimento de Jesus renove a esperança em nossos corações.
-
-Que não faltem saúde, paz, amor e união em cada família.
-
-E que o próximo ano traga novos caminhos, novas conquistas e muitos motivos para sorrir.
-
-A família Santa Luzia deseja a você um Natal abençoado!
-
-Com muito carinho! ❤️`
-];
-
-/* SISTEMA DE FALA */
-
-function falar(texto) {
-  pararFala();
-
-  falaAtual = texto;
-  falaTexto.textContent = texto;
-  indicacao.textContent = "Nossa mascote está contando uma história...";
-
-  if (!("speechSynthesis" in window)) {
-    indicacao.textContent =
-      "A leitura em voz alta não está disponível neste aparelho.";
-    return;
-  }
-
-  const fala = new SpeechSynthesisUtterance(texto);
-
-  fala.lang = "pt-BR";
-  fala.rate = 0.88;
-  fala.pitch = 1.08;
-  fala.volume = 1;
-
-  fala.onstart = function() {
-    iniciarGestos();
-  };
-
-  fala.onend = function() {
-    pararGestos();
-    indicacao.textContent = "Fim da mensagem. Escolha outra história!";
-  };
-
-  fala.onerror = function() {
-    pararGestos();
-    indicacao.textContent = "Toque em ouvir novamente para tentar outra vez.";
-  };
-
-  speechSynthesis.speak(fala);
-}
-
-function pararFala() {
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
-
-  pararGestos();
-  indicacao.textContent = "Mensagem pausada.";
-}
-
-function ouvirAtual() {
-  if (falaAtual) {
-    falar(falaAtual);
-  } else {
-    conversar();
-  }
-}
-
-/* ESCOLHER HISTÓRIA */
-
-function contarHistoria(numero) {
-  const botoes = document.querySelectorAll(".historia-btn");
-
-  botoes.forEach(b => b.classList.remove("ativa"));
-
-  if (botoes[numero]) {
-    botoes[numero].classList.add("ativa");
-  }
-
-  falar(historias[numero]);
-}
-
-/* MASCOTE CONVERSANDO */
-
-let saudacao = 0;
-
-const saudacoes = [
-  "Oii! Que alegria receber você aqui! Essa casa está cheia de magia natalina! Vamos conhecer nossas histórias?",
-  "Sabe o que eu mais gosto no Natal? Ver as pessoas reunidas, sorrindo e espalhando carinho!",
-  "Tenho uma história muito bonita para contar! Você sabia que o Natal celebra o nascimento de Jesus?",
-  "Que bom que você veio me visitar! Não esqueça de tocar na nossa árvore para descobrir uma surpresa!"
-];
-
-function conversar() {
-  const texto = saudacoes[saudacao];
-
-  saudacao++;
-
-  if (saudacao >= saudacoes.length) {
-    saudacao = 0;
-  }
-
-  falar(texto);
-}
-
-/* ÁRVORE */
-
-function historiaArvore() {
-  const area = document.getElementById("arvoreArea");
-
-  area.classList.add("ligada");
-
-  falar(
-    "Olha só que árvore linda! Ela representa a alegria e a decoração do Natal. Cada luz lembra uma pequena esperança, cada enfeite guarda uma lembrança e cada presente nos recorda a importância de compartilhar. Que nunca faltem motivos para iluminar a vida de quem amamos! Feliz Natal!"
-  );
-
-  setTimeout(function() {
-    area.classList.remove("ligada");
-  }, 15000);
-}
-
-/* NEVE */
-
-function criarFloco() {
-  const floco = document.createElement("div");
-
-  floco.className = "floco";
-  floco.textContent = Math.random() > .5 ? "❄" : "✻";
-  floco.style.left = Math.random() * 100 + "vw";
-  floco.style.fontSize = (Math.random() * 10 + 9) + "px";
-  floco.style.opacity = Math.random() * .7 + .3;
-  floco.style.animationDuration = (Math.random() * 5 + 6) + "s";
-
-  document.body.appendChild(floco);
-
-  setTimeout(() => floco.remove(), 12000);
-}
-
-setInterval(criarFloco, 400);
-
-/* INÍCIO */
-
-mostrarPose(0);
-
+$('voltar').onclick=function(){
+  vc.pause();$('cena').classList.add('off');$('voltar').classList.add('off');$('carta').classList.add('off');
+  var p=hv.play();if(p&&p.catch)p.catch(function(){});
+};
+$('lerCarta').onclick=function(){$('carta').classList.remove('off')};
+$('fechaCarta').onclick=function(){$('carta').classList.add('off')};
+vc.onclick=function(){vc.muted=!vc.muted};
+
+// Neve
+(function(){var c=$('neve'),n=c.getContext('2d'),F=[],W,H,i;
+  function r(){W=c.width=innerWidth;H=c.height=innerHeight}r();addEventListener('resize',r);
+  for(i=0;i<60;i++)F.push({x:Math.random()*2000,y:Math.random()*1200,r:1+Math.random()*2.4,v:.4+Math.random()*1.1,o:Math.random()*6});
+  (function t(){n.clearRect(0,0,W,H);n.fillStyle='rgba(255,255,255,.8)';F.forEach(function(p){
+    if(!calmo){p.y+=p.v;p.o+=.01;p.x+=Math.sin(p.o)*.5}
+    if(p.y>H){p.y=-5;p.x=Math.random()*W}n.beginPath();n.arc(p.x%W,p.y%H,p.r,0,6.3);n.fill()});requestAnimationFrame(t)})();})();
 </script>
-
 </body>
 </html>
