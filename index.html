@@ -1,907 +1,368 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#681d20">
 <meta name="description" content="Santa Luzia Central - Central oficial da empresa">
 <link rel="manifest" href="/Santa-Luzia-Central/manifest.json">
 <title>Santa Luzia Central</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-:root{
---verde:#174c32;--verde2:#226443;--vermelho:#a9232b;--vermelho2:#d33b3b;
---ouro:#e5bd69;--ouro2:#ffdf98;--fundo:#171311;--painel:#29201c;
---painel2:#342722;--texto:#fff8ed;--cinza:#c4b8aa;
---borda:#ffffff20;--sombra:0 12px 30px #0006;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#120d0c;--vin:#681d20;--ouro:#e5bd69;--ouro2:#ffe1a6;--tx:#fff8ed;--mut:#bfb2a4;--b:#ffffff1c}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{
-background:
-radial-gradient(ellipse at 50% 0%,#a62b3029,transparent 38%),
-radial-gradient(ellipse at 5% 50%,#d6a64a12,transparent 35%),
-linear-gradient(160deg,#211715,#120f0e 65%,#1d1713);
-color:var(--texto);min-height:100vh;overflow-x:hidden
-}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#8a262d55,transparent 50%),var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
 
-/* NEVE */
-#neve{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100}
-.floco{position:absolute;top:-20px;color:white;opacity:.72;text-shadow:0 0 8px white;animation:cair linear infinite}
-@keyframes cair{to{transform:translate3d(35px,110vh,0) rotate(220deg)}}
+#neve{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fl{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.65;animation:cai linear infinite}
+@keyframes cai{to{transform:translate3d(30px,108vh,0)}}
 
-/* LUZES */
-.luzes-natal{
-height:31px;position:absolute;top:0;left:0;right:0;z-index:8;
-display:flex;justify-content:space-around;align-items:flex-start;
-padding:0 4px;pointer-events:none
-}
-.luzes-natal:before{
-content:"";position:absolute;top:5px;left:0;right:0;height:3px;
-background:#211c17;border-radius:50%;
-box-shadow:0 2px 4px #000
-}
-.luz{position:relative;width:11px;height:15px;border-radius:50% 50% 45% 45%;margin-top:8px;animation:piscando 1.5s infinite alternate}
-.luz:before{content:"";position:absolute;width:4px;height:5px;background:#514333;top:-4px;left:3px}
-.luz:nth-child(4n+1){background:#ff4242;box-shadow:0 0 8px #ff4242,0 0 18px #ff2424}
-.luz:nth-child(4n+2){background:#ffe17b;box-shadow:0 0 8px #ffe17b,0 0 18px #e9b53d;animation-delay:.3s}
-.luz:nth-child(4n+3){background:#5ee58d;box-shadow:0 0 8px #5ee58d,0 0 18px #2ebc64;animation-delay:.6s}
-.luz:nth-child(4n){background:#75c9ff;box-shadow:0 0 8px #75c9ff,0 0 18px #399bdf;animation-delay:.9s}
-@keyframes piscando{0%,100%{opacity:.55;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.7)}}
+.hero{position:relative;text-align:center;padding:calc(34px + env(safe-area-inset-top)) 20px 70px;background:linear-gradient(160deg,#7a2229,#3a1618 60%,#14291e);border-bottom:1px solid #e5bd6966;border-radius:0 0 32px 32px;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,#ffdf9840,transparent 55%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.logo{width:84px;height:84px;object-fit:contain;padding:5px;background:#fff;border:2px solid var(--ouro);border-radius:24px;box-shadow:0 0 0 6px #e5bd6920,0 10px 30px #0008}
+h1{font-family:Georgia,serif;font-size:26px;font-weight:700;letter-spacing:.5px;color:var(--ouro2);margin-top:14px}
+.sub{font-size:13px;color:#f0d9c6;margin-top:6px}
+.selo{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:30px;background:#e5bd6922;border:1px solid #e5bd69aa;color:var(--ouro2);font-size:12px}
 
-/* CABEÇALHO */
-.cabecalho{
-position:relative;overflow:hidden;text-align:center;
-padding:54px 20px 31px;
-background:
-radial-gradient(ellipse at 50% 0%,#e9b95c35,transparent 48%),
-radial-gradient(ellipse at 0% 100%,#c22e382b,transparent 48%),
-linear-gradient(145deg,#76252a,#3b1919 55%,#142c20);
-border-bottom:2px solid #d9ad5b;
-box-shadow:0 10px 35px #0008
-}
-.cabecalho:before{
-content:"";position:absolute;inset:0;pointer-events:none;
-background:linear-gradient(115deg,transparent 20%,#ffffff08 50%,transparent 75%)
-}
-.cabecalho:after{
-content:"❄";position:absolute;right:12px;bottom:5px;font-size:80px;
-color:#fff;opacity:.08;transform:rotate(15deg)
-}
-.logo{
-width:94px;height:94px;object-fit:contain;padding:5px;background:#fff;
-border:3px solid var(--ouro);border-radius:23px;margin-bottom:13px;
-box-shadow:0 0 0 6px #e5bd6920,0 0 30px #e5bd6940,0 8px 25px #0008;
-position:relative;z-index:1
-}
-.cabecalho h1{color:#fff0d0;font-size:25px;letter-spacing:1.5px;position:relative;z-index:1;text-shadow:0 2px 8px #0008}
-.subtitulo{color:#f0d9c6;font-size:13px;margin-top:7px;position:relative;z-index:1}
-.selo{
-display:inline-block;margin-top:14px;padding:7px 14px;border-radius:30px;
-background:#e5bd6925;border:1px solid #f3d58d;color:#ffe6ae;
-font-size:10px;font-weight:bold;letter-spacing:1.3px;position:relative;z-index:1
-}
-.decoracao-topo{
-position:absolute;left:12px;right:12px;bottom:7px;
-display:flex;justify-content:space-between;pointer-events:none;
-font-size:21px;opacity:.8
-}
-.enfeite-canto{position:absolute;top:33px;font-size:29px;filter:drop-shadow(0 0 8px #f3c96b)}
-.enfeite-canto.esquerda{left:13px}.enfeite-canto.direita{right:13px}
+main{max-width:640px;margin:-48px auto 0;padding:0 16px;position:relative;z-index:2}
 
-/* STACOIN */
-.stacoin-topo{
-position:absolute;top:36px;right:16px;display:none;align-items:center;gap:7px;
-background:#251b18;border:1px solid #e5bd69;border-radius:14px;
-padding:7px 10px;text-decoration:none;color:#fff1cf;
-box-shadow:0 5px 18px #0008;z-index:10
-}
-.stacoin-moeda{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
-.stacoin-imagem{width:32px;height:32px;object-fit:contain}
-.stacoin-info{text-align:left;line-height:1.05}
-.stacoin-valor{display:block;font-size:13px;font-weight:bold}
-.stacoin-label{display:block;font-size:8px;color:#e4c98f;margin-top:3px}
+.wallet{background:linear-gradient(135deg,#43291f,#231915 70%);border:1px solid #e5bd69aa;border-radius:24px;padding:18px;box-shadow:0 18px 44px #000b,inset 0 1px 0 #ffffff18}
+.w-top{display:flex;align-items:center;gap:12px}
+.avatar{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--ouro),#b98a35);color:#2a1a10;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.w-info{flex:1;min-width:0}
+.w-info strong{display:block;font-family:Georgia,serif;font-size:17px;color:var(--ouro2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-info span{display:block;font-size:12px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{border:0;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,#c3373d,#84232a);cursor:pointer;white-space:nowrap}
+.btn.out{background:#ffffff10;border:1px solid var(--b);color:#e8e1d3;font-weight:600}
+.btn:disabled{opacity:.6}
+.w-bot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-top:16px;padding-top:16px;border-top:1px dashed #e5bd6966}
+.w-bot small{display:block;font-size:11px;color:var(--mut)}
+.w-bot b{display:block;font-size:17px;margin-top:3px;color:#fff1cf;font-variant-numeric:tabular-nums}
+.w-bot .coin b{color:var(--ouro)}
+.w-bot a{display:block}
+.status{font-size:12px;color:var(--mut);text-align:center;margin-top:12px}
+.status:empty{display:none}
+.ok{color:#8bd7a5}.er{color:#ff9690}
+.load .avatar,.load strong,.load span{color:transparent;background:linear-gradient(90deg,#ffffff10,#ffffff28,#ffffff10);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:8px}
+@keyframes sh{to{background-position:-200% 0}}
 
-/* LOGIN */
-.area-login{max-width:850px;margin:0 auto;padding:17px 18px 0}
-.login-card{
-background:linear-gradient(135deg,#3b2922,#251d19);
-border:1px solid #d8ad6266;border-radius:18px;padding:13px 15px;
-display:flex;align-items:center;gap:12px;box-shadow:var(--sombra)
-}
-.login-icone{width:43px;height:43px;border-radius:14px;background:#b52c321c;border:1px solid #e5bd6940;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
-.login-info{flex:1;min-width:0;text-align:left}
-.login-info strong{display:block;font-size:14px;margin-bottom:3px;color:#ffe1a6}
-.login-info span{display:block;color:var(--cinza);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.botao-google,.botao-sair{border:none;background:linear-gradient(135deg,#b52e34,#812127);color:white;border-radius:11px;padding:11px 14px;font-size:12px;font-weight:bold;cursor:pointer;white-space:nowrap}
-.botao-sair{background:#ffffff0b;color:#e8e5d9;border:1px solid var(--borda)}
-.login-status{font-size:10px;color:var(--cinza);margin-top:8px;text-align:center}
-.login-ok{color:#8bd7a5;font-weight:bold}.login-erro{color:#ff9690;font-weight:bold}
+h2{font-size:14px;font-weight:600;color:#f0ce8c;margin:28px 4px 12px;display:flex;align-items:center;gap:10px}
+h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d9b66c88,transparent)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.card{display:block;background:linear-gradient(145deg,#35251f,#221915);border:1px solid var(--b);border-radius:20px;padding:16px;box-shadow:0 10px 26px #0006}
+.card .ic{width:30px;height:30px;color:var(--ouro);margin-bottom:12px}
+.card h3{font-size:15px;color:#f2dfb7;margin-bottom:5px}
+.card p{font-size:12px;color:var(--mut);line-height:1.45}
 
-/* CADASTRO */
-.cadastro-overlay{position:fixed;inset:0;background:#100b0beF;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}
-.cadastro-overlay.aberto{display:flex}
-.cadastro-card{width:100%;max-width:430px;background:linear-gradient(145deg,#382720,#211a17);border:1px solid #d9b66c;border-radius:23px;padding:24px 21px 21px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 70px #000c}
-.cadastro-topo{text-align:center;margin-bottom:20px}
-.cadastro-logo{width:58px;height:58px;object-fit:contain;margin-bottom:8px;background:#fff;border-radius:13px}
-.cadastro-topo h2{color:#ffe1a6;font-size:21px;margin-bottom:6px}
-.cadastro-topo p{color:var(--cinza);font-size:12px;line-height:1.45}
-.cadastro-form{display:flex;flex-direction:column;gap:12px}
-.campo{display:flex;flex-direction:column;gap:5px}
-.campo label{color:#e5c88c;font-size:11px;font-weight:bold}
-.campo input,.campo select{width:100%;border:1px solid #ffffff22;background:#1a1512;color:var(--texto);border-radius:12px;padding:12px;font-size:14px;outline:none}
-.campo input:focus,.campo select:focus{border-color:var(--ouro)}
-.campo select option{background:#29201c}
-.cadastro-email{margin-bottom:13px;padding:11px 12px;background:#ffffff09;border-radius:11px;color:var(--cinza);font-size:10px;word-break:break-word}
-.botao-cadastrar,.botao-continuar{width:100%;border:none;background:linear-gradient(135deg,#c3373d,#84232a);color:white;border-radius:12px;padding:14px;margin-top:4px;font-size:13px;font-weight:bold;cursor:pointer}
-.botao-cadastrar:disabled{opacity:.55}
-.cadastro-erro{display:none;background:#421e1d;border:1px solid #9d4640;color:#ffc4bf;border-radius:11px;padding:10px;font-size:10px;line-height:1.4;margin-bottom:10px}
-.cadastro-sucesso{display:none;text-align:center}
-.cadastro-sucesso-icone{font-size:45px;margin-bottom:8px}
-.cadastro-sucesso h3{color:#ffe1a6;font-size:21px;margin-bottom:7px}
-.cadastro-sucesso p{color:var(--cinza);font-size:12px;line-height:1.5;margin-bottom:14px}
-.cadastro-id-grande{background:#d9b66c14;border:1px solid #d9b66c99;color:#f3dfb5;border-radius:15px;padding:14px;margin-bottom:15px}
-.cadastro-id-grande small{display:block;color:#c2b99f;font-size:9px;margin-bottom:4px}
-.cadastro-id-grande strong{font-size:27px;letter-spacing:1px}
+.pres{display:block;position:relative;overflow:hidden;margin-top:12px;padding:20px;border-radius:22px;border:1px solid #f0ce8c;background:radial-gradient(circle at 90% 20%,#f1d38c55,transparent 35%),linear-gradient(120deg,#4a2822,#241917)}
+.pres small{font-size:12px;color:#f0d99f}
+.pres h3{font-family:Georgia,serif;font-size:23px;color:#fff0d0;margin:6px 0}
+.pres p{font-size:13px;line-height:1.5;color:#e3d2bd;max-width:72%}
+.pres:after{content:"✦";position:absolute;right:22px;top:22px;font-size:46px;color:#f4d58a;text-shadow:0 0 18px #f4d58a;animation:br 3s ease-in-out infinite alternate}
+@keyframes br{to{transform:scale(1.12);opacity:.7}}
 
-/* CONTEÚDO */
-.conteudo{max-width:850px;margin:auto;padding:22px 18px 40px}
-.boas-vindas{
-position:relative;overflow:hidden;
-background:
-radial-gradient(circle at 90% 10%,#f1c66b35,transparent 34%),
-linear-gradient(120deg,#8e252c,#572126 58%,#17452f);
-border:1px solid #e7bd6d;border-radius:21px;padding:25px 23px;margin-bottom:25px;
-box-shadow:0 12px 30px #0005
-}
-.boas-vindas:after{content:"🎄";position:absolute;right:16px;bottom:-12px;font-size:82px;opacity:.65;filter:drop-shadow(0 0 12px #e9c16d)}
-.boas-vindas:before{content:"✦  ✧  ✦";position:absolute;right:23px;top:12px;color:#ffe6a7;font-size:18px;letter-spacing:7px}
-.boas-vindas h2{font-size:20px;margin-bottom:7px;color:#fff0d0}
-.boas-vindas p{font-size:13px;line-height:1.5;opacity:.95;max-width:78%}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 2px;background:#241a17;border:1px solid var(--b);border-radius:16px;font-size:12px;font-weight:600;color:#e9d5a8;text-align:center}
+.tile .ic{color:var(--ouro)}
+.card:active,.tile:active,.pres:active{transform:scale(.97)}
 
-/* ENFEITE DE ÁRVORE */
-.arvore-natal{
-position:relative;overflow:hidden;margin:0 0 23px;padding:18px 16px;
-border-radius:20px;border:1px solid #d8a84d88;
-background:
-radial-gradient(circle at 50% 0%,#f5d47b25,transparent 60%),
-linear-gradient(110deg,#35231c,#4a2422 55%,#302019);
-box-shadow:0 10px 28px #0005;text-align:center
-}
-.arvore-natal:before,.arvore-natal:after{content:"✨";position:absolute;top:15px;font-size:23px;animation:brilho 2s infinite alternate}
-.arvore-natal:before{left:17px}.arvore-natal:after{right:17px;animation-delay:.8s}
-.arvore-figura{font-size:55px;line-height:1.15;filter:drop-shadow(0 0 12px #e7bd5b88);animation:brilho 3s infinite alternate}
-.arvore-natal h2{font-family:Georgia,serif;color:#ffe4a9;font-size:19px;margin:7px 0 5px}
-.arvore-natal p{font-size:11px;color:#e4cdb5;line-height:1.5}
-@keyframes brilho{50%{transform:scale(1.08);opacity:.8}}
+footer{text-align:center;padding:30px 20px 10px;color:#a99a8b;font-size:12px;line-height:1.7}
+footer strong{color:#e6c77e}
 
-/* SEÇÕES */
-.titulo-secao{display:flex;align-items:center;gap:10px;margin:25px 3px 13px}
-.titulo-secao h2{font-size:13px;color:#f0ce8c;letter-spacing:.8px;white-space:nowrap}
-.linha{flex:1;height:1px;background:linear-gradient(90deg,#d9b66c99,transparent)}
+.bn{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:616px;margin:auto;z-index:50;display:flex;background:#1c1411ee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #e5bd6955;border-radius:22px;padding:6px;box-shadow:0 10px 30px #000b}
+.bn a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;font-size:11px;color:var(--mut);border-radius:16px}
+.bn a.on{color:var(--ouro2);background:#e5bd6918}
+.bn .ic{width:22px;height:22px}
 
-/* PRESÉPIO */
-.card-presepio{
-display:block;text-decoration:none;color:white;position:relative;overflow:hidden;
-border:1px solid #f0ce8c;border-radius:21px;
-background:
-radial-gradient(circle at 88% 20%,#f1d38c40,transparent 32%),
-radial-gradient(circle at 5% 100%,#a52d342d,transparent 50%),
-linear-gradient(120deg,#42251f,#241917 75%);
-padding:22px 20px;margin-bottom:22px;box-shadow:0 12px 30px #0006;transition:transform .2s
-}
-.card-presepio:active{transform:scale(.985)}
-.presepio-conteudo{position:relative;z-index:2;max-width:78%}
-.presepio-selo{display:inline-block;padding:6px 10px;border-radius:20px;background:#d9b66c25;border:1px solid #d9b66c88;color:#f0d99f;font-size:9px;letter-spacing:1px;font-weight:bold}
-.card-presepio h2{font-family:Georgia,serif;font-size:24px;color:#fff0d0;margin:12px 0 7px}
-.card-presepio p{font-size:12px;line-height:1.6;color:#e3d2bd}
-.presepio-cta{display:inline-block;margin-top:13px;color:#f0d18a;font-size:11px;font-weight:bold}
-.presepio-estrela{position:absolute;right:22px;top:26px;font-size:53px;color:#f4d58a;text-shadow:0 0 14px #f4d58a,0 0 38px #d9a63f;animation:brilho 3s ease-in-out infinite}
-
-/* CARDS */
-.cards-principais{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card-principal{
-min-height:155px;background:linear-gradient(145deg,#382720,#251b18);
-border:1px solid #ffffff20;border-radius:19px;padding:18px 15px;
-text-decoration:none;color:var(--texto);box-shadow:var(--sombra);
-display:flex;flex-direction:column;justify-content:center;transition:transform .2s,border-color .2s;position:relative;overflow:hidden
-}
-.card-principal:before{content:"✦";position:absolute;right:13px;top:10px;color:#e6bf72;font-size:20px;opacity:.5}
-.card-principal:active{transform:scale(.98)}
-.card-principal.destaque{border-color:#d9b66c77}
-.card-principal.stacoin-card{border-color:#d9b66c;background:linear-gradient(145deg,#49321e,#2a2119)}
-.icone-grande{font-size:31px;margin-bottom:10px}
-.card-principal h3{font-size:15px;margin-bottom:6px;color:#f2dfb7}
-.card-principal p{font-size:11px;color:var(--cinza);line-height:1.4}
-.badge{display:inline-block;width:fit-content;margin-top:10px;padding:5px 9px;border-radius:20px;background:#d9b66c25;color:#f4d28a;border:1px solid #d9b66c55;font-size:9px;font-weight:bold}
-
-/* MEU ESPAÇO */
-.espaco-principal{background:linear-gradient(145deg,#35251f,#241b17);border:1px solid #ffffff20;border-radius:20px;padding:18px;box-shadow:var(--sombra)}
-.espaco-cabecalho{display:flex;align-items:center;gap:12px;margin-bottom:15px}
-.espaco-icone{width:47px;height:47px;border-radius:15px;background:#b52c3228;border:1px solid #d9b66c55;display:flex;align-items:center;justify-content:center;font-size:24px}
-.espaco-texto{flex:1}
-.espaco-texto h2{font-size:18px;color:#f2dfb7;margin-bottom:4px}
-.espaco-texto p{color:var(--cinza);font-size:12px}
-.mini-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.mini-grade-unica{grid-template-columns:1fr}
-.mini-grade-unica .mini-botao{display:flex;align-items:center;gap:13px;text-align:left;padding:15px}
-.mini-grade-unica .mini-icone{margin:0;font-size:27px;flex-shrink:0}
-.mini-grade-unica .mini-botao strong{margin:0}
-.mini-grade-unica .mini-botao span{margin-left:auto;text-align:right;max-width:48%}
-.mini-botao{background:#211916;border:1px solid #ffffff1c;border-radius:15px;padding:15px 10px;text-decoration:none;color:var(--texto);text-align:center;transition:.2s}
-.mini-botao:active{background:#482a25}
-.mini-icone{font-size:23px;margin-bottom:7px}
-.mini-botao strong{display:block;font-size:13px;margin-bottom:4px;color:#e9d5a8}
-.mini-botao span{display:block;color:var(--cinza);font-size:10px;line-height:1.3}
-
-/* EMPRESA */
-.empresa-caixa{background:linear-gradient(145deg,#35251f,#241b17);border:1px solid #ffffff20;border-radius:19px;overflow:hidden;box-shadow:var(--sombra)}
-.empresa-topo{width:100%;border:none;background:transparent;padding:18px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;color:var(--texto)}
-.empresa-icone{width:46px;height:46px;border-radius:14px;background:#b52c3228;border:1px solid #d9b66c55;display:flex;align-items:center;justify-content:center;font-size:23px}
-.empresa-texto{flex:1}
-.empresa-texto strong{display:block;font-size:17px;margin-bottom:4px;color:#f2dfb7}
-.empresa-texto span{color:var(--cinza);font-size:11px}
-.empresa-seta{color:var(--ouro);font-size:21px;transition:.25s}
-.empresa-caixa.aberta .empresa-seta{transform:rotate(90deg)}
-.empresa-conteudo{display:none;padding:0 13px 15px}
-.empresa-caixa.aberta .empresa-conteudo{display:block}
-.empresa-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.empresa-botao{background:#211916;border:1px solid #ffffff1c;border-radius:15px;padding:15px 10px;text-decoration:none;color:var(--texto);text-align:center}
-.empresa-botao .icone{display:block;font-size:22px;margin-bottom:7px}
-.empresa-botao strong{display:block;font-size:13px;margin-bottom:4px;color:#e9d5a8}
-.empresa-botao span:last-child{display:block;font-size:10px;color:var(--cinza);line-height:1.3}
-
-/* RODAPÉ */
-.rodape{text-align:center;padding:25px 20px 38px;color:#b5a395;font-size:11px;border-top:1px solid #d9b66c55;background:linear-gradient(180deg,#211713,#100d0b)}
-.rodape strong{color:#e6c77e;letter-spacing:.5px}
-.rodape-decoracao{font-size:24px;margin-bottom:10px;text-shadow:0 0 12px #e9bd65}
-
-/* ENFEITES LATERAIS */
-.luzes-laterais{position:fixed;top:0;bottom:0;width:8px;pointer-events:none;z-index:3;opacity:.8;background:repeating-linear-gradient(to bottom,#e83e3e 0 5px,transparent 5px 27px,#f2d36c 27px 32px,transparent 32px 54px)}
-.luzes-laterais.esq{left:0}.luzes-laterais.dir{right:0;filter:hue-rotate(70deg)}
-@media(max-width:600px){
-.cabecalho{padding:48px 15px 28px}
-.logo{width:80px;height:80px}
-.cabecalho h1{font-size:22px;letter-spacing:1px}
-.stacoin-topo{top:34px;right:9px;padding:6px 8px}
-.stacoin-moeda,.stacoin-imagem{width:28px;height:28px}
-.enfeite-canto{font-size:23px;top:35px}
-.area-login{padding:13px 15px 0}
-.login-card{padding:12px;gap:8px}
-.login-icone{width:38px;height:38px;font-size:19px}
-.login-info strong{font-size:12px}.login-info span{font-size:10px}
-.botao-google,.botao-sair{padding:10px 11px;font-size:11px}
-.conteudo{padding:19px 15px 30px}
-.boas-vindas{padding:21px 18px;border-radius:19px;margin-bottom:20px}
-.boas-vindas h2{font-size:18px}.boas-vindas p{font-size:12px}
-.espaco-principal{padding:15px}
-.espaco-texto h2{font-size:16px}
-.mini-grade,.empresa-grade{gap:8px}
-.mini-botao,.empresa-botao{padding:13px 8px}
-.cards-principais{gap:10px}
-.card-principal{min-height:140px;padding:15px 12px}
-.card-principal h3{font-size:13px}.card-principal p{font-size:10px}
-.cadastro-card{padding:21px 16px 17px}
-.card-presepio{padding:19px 16px}
-.card-presepio h2{font-size:21px}
-.presepio-estrela{right:15px;font-size:43px}
-.arvore-figura{font-size:48px}
-.luzes-laterais{width:4px;opacity:.45}
-}
-@media(max-width:360px){
-.cards-principais{grid-template-columns:1fr}
-.card-principal{min-height:115px}
-.login-card{gap:7px}
-.botao-google,.botao-sair{padding:9px 8px;font-size:10px}
-.mini-grade-unica .mini-botao{align-items:flex-start}
-.mini-grade-unica .mini-botao span{max-width:45%}
-}
-@media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
-}
+.ov{position:fixed;inset:0;background:#100b0bf2;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px;z-index:99}
+.ov.on{display:flex}
+.cad{width:100%;max-width:420px;max-height:92vh;overflow-y:auto;background:linear-gradient(145deg,#382720,#211a17);border:1px solid #d9b66c;border-radius:24px;padding:24px 20px}
+.cad h3{font-family:Georgia,serif;font-size:22px;color:var(--ouro2);text-align:center;margin-bottom:6px}
+.cad p{font-size:13px;color:var(--mut);text-align:center;line-height:1.5}
+.cad form{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.cad label{display:block;font-size:12px;font-weight:600;color:#e5c88c;margin-bottom:5px}
+.cad input,.cad select{width:100%;border:1px solid #ffffff26;background:#1a1512;color:var(--tx);border-radius:12px;padding:13px;font-size:16px}
+.cad .btn{width:100%;padding:14px;margin-top:4px}
+.mail{margin:14px 0 0;padding:10px 12px;background:#ffffff0a;border-radius:11px;font-size:12px;color:var(--mut);word-break:break-word}
+.err{display:none;background:#421e1d;border:1px solid #9d4640;color:#ffc4bf;border-radius:11px;padding:10px;font-size:12px;margin-top:12px}
+.idbox{margin:14px 0;padding:14px;border-radius:15px;background:#d9b66c14;border:1px solid #d9b66c99;text-align:center}
+.idbox b{display:block;font-size:28px;color:#f3dfb5;letter-spacing:1px}
+@media(max-width:360px){.svc{grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){#neve{display:none}*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8a3 3 0 0 1 6 0"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></symbol>
+<symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.5-2 6 0M14 10h4M14 14h3"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .6 3 2.5 3 5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM8 7h7"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><path d="M5 4h12v16H7a2 2 0 0 1-2-2V4zM17 8h3v10a2 2 0 0 1-2 2M8 8h6M8 12h6M8 16h4"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 20h8"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></symbol>
+</defs></svg>
+
 <div id="neve" aria-hidden="true"></div>
-<div class="luzes-laterais esq" aria-hidden="true"></div>
-<div class="luzes-laterais dir" aria-hidden="true"></div>
 
-<header class="cabecalho">
-  <div class="luzes-natal" aria-hidden="true">
-    <span class="luz"></span><span class="luz"></span><span class="luz"></span>
-    <span class="luz"></span><span class="luz"></span><span class="luz"></span>
-    <span class="luz"></span><span class="luz"></span><span class="luz"></span>
-    <span class="luz"></span><span class="luz"></span><span class="luz"></span>
-    <span class="luz"></span><span class="luz"></span><span class="luz"></span>
-    <span class="luz"></span><span class="luz"></span><span class="luz"></span>
-    <span class="luz"></span><span class="luz"></span><span class="luz"></span>
-    <span class="luz"></span><span class="luz"></span><span class="luz"></span>
-  </div>
-
-  <div class="enfeite-canto esquerda">🎀</div>
-  <div class="enfeite-canto direita">🔔</div>
-
-  <a href="loja.html" class="stacoin-topo" id="stacoinTopo">
-    <div class="stacoin-moeda"><img src="stacoin.png" alt="STACOIN" class="stacoin-imagem"></div>
-    <div class="stacoin-info">
-      <span class="stacoin-valor" id="stacoinValor">0</span>
-      <span class="stacoin-label">STACOIN</span>
-    </div>
-  </a>
-
+<header class="hero">
   <img class="logo" src="Background Eraser.png" alt="Santa Luzia Tomates">
-  <h1>SANTA LUZIA CENTRAL</h1>
-  <p class="subtitulo">Tudo da Santa Luzia em um só lugar.</p>
-  <div class="selo">✦ CENTRAL OFICIAL • NATAL 2026 ✦</div>
-  <div class="decoracao-topo"><span>🎄</span><span>✨</span><span>🎁</span><span>✨</span><span>🎄</span></div>
+  <h1>Santa Luzia Central</h1>
+  <p class="sub">Tudo da Santa Luzia em um só lugar.</p>
+  <div class="selo">✦ Natal 2026 · Feliz Natal, família Santa Luzia</div>
 </header>
 
-<section class="area-login">
-  <div class="login-card">
-    <div class="login-icone" id="loginIcone">👤</div>
-    <div class="login-info">
-      <strong id="loginTitulo">Verificando conta...</strong>
-      <span id="loginTexto">Aguarde um momento</span>
+<main id="topo">
+  <section class="wallet load" id="wallet">
+    <div class="w-top">
+      <div class="avatar" id="wAvatar">SL</div>
+      <div class="w-info"><strong id="loginTitulo">Verificando conta...</strong><span id="loginTexto">Aguarde um momento</span></div>
+      <button type="button" class="btn" id="botaoGoogle" disabled>Aguarde...</button>
     </div>
-    <button type="button" class="botao-google" id="botaoGoogle" disabled>Aguarde...</button>
-  </div>
-  <div class="login-status" id="loginStatus"></div>
-</section>
+    <div class="w-bot" id="wBot" hidden>
+      <div><small>Santa Luzia ID</small><b id="wId">-</b></div>
+      <a href="cnh.html"><small>CNH</small><b id="wCnh">-</b></a>
+      <a href="loja.html" class="coin"><small>STACOIN</small><b id="stacoinValor">0</b></a>
+    </div>
+    <div class="status" id="loginStatus"></div>
+  </section>
 
-<div class="cadastro-overlay" id="cadastroOverlay">
-  <div class="cadastro-card">
-    <div class="cadastro-form-area" id="cadastroFormArea">
-      <div class="cadastro-topo">
-        <img src="IMG_6552.PNG" alt="Santa Luzia" class="cadastro-logo">
-        <h2>🆔 Crie seu Santa Luzia ID</h2>
-        <p>Complete seu cadastro para receber sua identificação oficial dentro da Santa Luzia Central.</p>
-      </div>
-      <div class="cadastro-email" id="cadastroEmail"><strong>Conta Google:</strong> carregando...</div>
-      <div class="cadastro-erro" id="cadastroErro"></div>
-      <form class="cadastro-form" id="cadastroForm">
-        <div class="campo"><label for="cadastroNome">NOME</label><input type="text" id="cadastroNome" maxlength="100" autocomplete="name" placeholder="Seu nome completo" required></div>
-        <div class="campo"><label for="cadastroApelido">APELIDO</label><input type="text" id="cadastroApelido" maxlength="60" placeholder="Seu apelido na Santa Luzia" required></div>
-        <div class="campo"><label for="cadastroCargo">CARGO</label><input type="text" id="cadastroCargo" maxlength="80" placeholder="Ex.: Motorista" required></div>
-        <div class="campo">
-          <label for="cadastroCategoria">CNH / CATEGORIA</label>
-          <select id="cadastroCategoria" required>
-            <option value="">Selecione</option><option value="A">A</option><option value="B">B</option>
-            <option value="C">C</option><option value="D">D</option><option value="E">E</option>
-            <option value="D/E">D/E</option><option value="AE">AE</option>
-          </select>
-        </div>
-        <button type="submit" class="botao-cadastrar" id="botaoCadastrar">🪪 CRIAR MEU SANTA LUZIA ID</button>
+  <div class="svc">
+    <a href="salarios.html" class="card"><svg class="ic"><use href="#i-coin"/></svg><h3>Meu salário</h3><p>Pagamentos recebidos pela sua participação nas salas.</p></a>
+    <a href="loja.html" class="card"><svg class="ic"><use href="#i-bag"/></svg><h3>Loja Santa Luzia</h3><p>Skins, baús, cabines e acessórios.</p></a>
+  </div>
+
+  <a href="presepio.html" class="pres">
+    <small>Experiência especial 2026</small>
+    <h3>Presépio Santa Luzia</h3>
+    <p>Contemple o nascimento de Jesus e o verdadeiro sentido do Natal.</p>
+  </a>
+
+  <h2 id="inst">Institucional</h2>
+  <div class="grid">
+    <a href="globaltruck.html" class="tile"><svg class="ic"><use href="#i-truck"/></svg>Global Truck</a>
+    <a href="truckers.html" class="tile"><svg class="ic"><use href="#i-users"/></svg>Truckers</a>
+    <a href="comoentrar.html" class="tile"><svg class="ic"><use href="#i-book"/></svg>Como entrar</a>
+    <a href="noticias.html" class="tile"><svg class="ic"><use href="#i-news"/></svg>Notícias</a>
+    <a href="eventos.html" class="tile"><svg class="ic"><use href="#i-trophy"/></svg>Eventos</a>
+    <a href="notas.html" class="tile"><svg class="ic"><use href="#i-file"/></svg>Notas</a>
+    <a href="links.html" class="tile"><svg class="ic"><use href="#i-link"/></svg>Links</a>
+    <a href="sobrenos.html" class="tile"><svg class="ic"><use href="#i-info"/></svg>Sobre nós</a>
+  </div>
+
+  <a href="admn.html" class="card" id="admBox" hidden style="margin-top:16px"><svg class="ic"><use href="#i-shield"/></svg><h3>Painel administrativo</h3><p>Gerenciamento da Santa Luzia.</p></a>
+
+  <footer><strong>Santa Luzia Tomates</strong><br>Santa Luzia Central · 2026<br>Que a luz de Jesus brilhe em cada família.</footer>
+</main>
+
+<nav class="bn" aria-label="Menu principal">
+  <a href="#topo" class="on"><svg class="ic"><use href="#i-home"/></svg>Início</a>
+  <a href="loja.html"><svg class="ic"><use href="#i-bag"/></svg>Loja</a>
+  <a href="salarios.html"><svg class="ic"><use href="#i-coin"/></svg>Salário</a>
+  <a href="cnh.html"><svg class="ic"><use href="#i-id"/></svg>CNH</a>
+  <a href="#inst"><svg class="ic"><use href="#i-grid"/></svg>Mais</a>
+</nav>
+
+<div class="ov" id="cadastroOverlay">
+  <div class="cad">
+    <div id="cadastroFormArea">
+      <h3>Crie seu Santa Luzia ID</h3>
+      <p>Complete seu cadastro para receber sua identificação oficial na Santa Luzia Central.</p>
+      <div class="mail" id="cadastroEmail">Conta Google: carregando...</div>
+      <div class="err" id="cadastroErro"></div>
+      <form id="cadastroForm">
+        <div><label for="cadastroNome">Nome</label><input type="text" id="cadastroNome" maxlength="100" autocomplete="name" placeholder="Seu nome completo" required></div>
+        <div><label for="cadastroApelido">Apelido</label><input type="text" id="cadastroApelido" maxlength="60" placeholder="Seu apelido na Santa Luzia" required></div>
+        <div><label for="cadastroCargo">Cargo</label><input type="text" id="cadastroCargo" maxlength="80" placeholder="Ex.: Motorista" required></div>
+        <div><label for="cadastroCategoria">Categoria da CNH</label>
+          <select id="cadastroCategoria" required><option value="">Selecione</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>D/E</option><option>AE</option></select></div>
+        <button type="submit" class="btn" id="botaoCadastrar">Criar meu Santa Luzia ID</button>
       </form>
     </div>
-
-    <div class="cadastro-sucesso" id="cadastroSucesso">
-      <div class="cadastro-sucesso-icone">🎉</div>
+    <div id="cadastroSucesso" hidden>
       <h3 id="cadastroSucessoTitulo">Cadastro concluído!</h3>
       <p id="cadastroSucessoTexto">Seu Santa Luzia ID foi criado com sucesso.</p>
-      <div class="cadastro-id-grande"><small>SEU SANTA LUZIA ID</small><strong id="novoCodigo">SL-0000</strong></div>
-      <p>Guarde esse número. Ele será usado para sua identificação dentro da empresa.</p>
-      <button type="button" class="botao-continuar" id="botaoContinuar">ENTRAR NA CENTRAL →</button>
+      <div class="idbox"><small>Seu Santa Luzia ID</small><b id="novoCodigo">SL-0000</b></div>
+      <p>Guarde esse número. Ele identifica você dentro da empresa.</p>
+      <button type="button" class="btn" id="botaoContinuar" style="width:100%;margin-top:16px;padding:14px">Entrar na Central</button>
     </div>
   </div>
 </div>
 
-<main class="conteudo">
-  <section class="boas-vindas">
-    <h2>🎅 Ho ho ho! Bem-vindo à Santa Luzia!</h2>
-    <p>O Natal chegou à nossa Central! Que esta época seja cheia de união, alegria e bênçãos para toda a família Santa Luzia.</p>
-  </section>
-
-  <section class="arvore-natal">
-    <div class="arvore-figura">🎄</div>
-    <h2>Um Natal iluminado na Santa Luzia</h2>
-    <p>Que a luz do nascimento de Jesus ilumine nossos caminhos. Feliz Natal a todos os nossos motoristas e famílias!</p>
-  </section>
-
-  <div class="titulo-secao"><h2>🌟 DESTAQUE ESPECIAL</h2><div class="linha"></div></div>
-
-  <a href="presepio.html" class="card-presepio">
-    <div class="presepio-conteudo">
-      <span class="presepio-selo">✦ EXPERIÊNCIA ESPECIAL 2026</span>
-      <h2>Presépio Santa Luzia</h2>
-      <p>Uma experiência especial para contemplar o nascimento de Jesus e o verdadeiro sentido do Natal.</p>
-      <span class="presepio-cta">ENTRAR NO PRESÉPIO →</span>
-    </div>
-    <div class="presepio-estrela">✦</div>
-  </a>
-
-  <div class="titulo-secao"><h2>👤 MINHA CONTA</h2><div class="linha"></div></div>
-  <section class="espaco-principal">
-    <div class="espaco-cabecalho">
-      <div class="espaco-icone">🚛</div>
-      <div class="espaco-texto"><h2>Área do Motorista</h2><p>Consulte sua habilitação interna na empresa.</p></div>
-    </div>
-    <div class="mini-grade mini-grade-unica">
-      <a href="cnh.html" class="mini-botao">
-        <div class="mini-icone">🚛</div><strong>Minha CNH</strong>
-        <span>Habilitação, categoria e nível na Santa Luzia</span>
-      </a>
-    </div>
-  </section>
-
-  <div class="titulo-secao"><h2>⭐ SERVIÇOS PRINCIPAIS</h2><div class="linha"></div></div>
-  <div class="cards-principais">
-    <a href="salarios.html" class="card-principal destaque">
-      <div class="icone-grande">💰</div><h3>MEU SALÁRIO</h3>
-      <p>Acompanhe os pagamentos recebidos pela sua participação nas salas.</p>
-      <span class="badge">CONSULTAR PAGAMENTOS →</span>
-    </a>
-    <a href="loja.html" class="card-principal stacoin-card destaque">
-      <div class="icone-grande">🛒</div><h3>LOJA SANTA LUZIA</h3>
-      <p>Skins, baús, cabines, acessórios e muito mais.</p>
-      <span class="badge">ABRIR LOJA →</span>
-    </a>
-  </div>
-
-  <div class="titulo-secao"><h2>🏢 INSTITUCIONAL</h2><div class="linha"></div></div>
-  <section class="empresa-caixa" id="empresaCaixa">
-    <button type="button" class="empresa-topo" id="botaoEmpresa">
-      <div class="empresa-icone">🏢</div>
-      <div class="empresa-texto"><strong>Área da Empresa</strong><span>Notícias, eventos, jogos e informações.</span></div>
-      <div class="empresa-seta">→</div>
-    </button>
-    <div class="empresa-conteudo">
-      <div class="empresa-grade">
-        <a href="globaltruck.html" class="empresa-botao"><span class="icone">🚛</span><strong>Global Truck</strong><span>Informações e conteúdos</span></a>
-        <a href="truckers.html" class="empresa-botao"><span class="icone">🚚</span><strong>Truckers</strong><span>Informações e conteúdos</span></a>
-        <a href="comoentrar.html" class="empresa-botao"><span class="icone">📖</span><strong>Como Entrar</strong><span>Veja como fazer parte</span></a>
-        <a href="noticias.html" class="empresa-botao"><span class="icone">📰</span><strong>Notícias</strong><span>Novidades da Santa Luzia</span></a>
-        <a href="eventos.html" class="empresa-botao"><span class="icone">🏆</span><strong>Eventos</strong><span>Competições e premiações</span></a>
-        <a href="notas.html" class="empresa-botao"><span class="icone">🧾</span><strong>Notas</strong><span>Liberação e controle</span></a>
-        <a href="links.html" class="empresa-botao"><span class="icone">🔗</span><strong>Links</strong><span>Redes e canais</span></a>
-        <a href="sobrenos.html" class="empresa-botao"><span class="icone">🏢</span><strong>Sobre Nós</strong><span>Conheça a Santa Luzia</span></a>
-      </div>
-    </div>
-  </section>
-
-  <div class="titulo-secao"><h2>🔐 ADMINISTRAÇÃO</h2><div class="linha"></div></div>
-  <section class="espaco-principal">
-    <div class="espaco-cabecalho">
-      <div class="espaco-icone">👑</div>
-      <div class="espaco-texto"><h2>Painel Administrativo</h2><p>Área reservada à administração da empresa.</p></div>
-    </div>
-    <a href="admn.html" class="mini-botao" style="display:block">
-      <div class="mini-icone">⚙️</div><strong>ACESSAR PAINEL ADM</strong><span>Gerenciamento da Santa Luzia</span>
-    </a>
-  </section>
-</main>
-
-<footer class="rodape">
-  <div class="rodape-decoracao">🎄 ✨ 🎁 ✨ 🎄</div>
-  <strong>Santa Luzia Tomates</strong><br>
-  Santa Luzia Central • 2026
-  <div style="margin-top:9px;color:#c7a66d">Que a luz de Jesus brilhe em cada família! ❤️</div>
-</footer>
-
 <script>
-/* EFEITO DE NEVE */
+/* Neve leve (desliga sozinha se o celular pedir menos animação) */
 (function(){
-  const area=document.getElementById("neve");
-  if(!area)return;
-  const quantidade=window.innerWidth<600?22:34;
-  for(let i=0;i<quantidade;i++){
-    const floco=document.createElement("span");
-    floco.className="floco";
-    floco.textContent="❄";
-    floco.style.left=Math.random()*100+"%";
-    floco.style.fontSize=(7+Math.random()*10)+"px";
-    floco.style.animationDuration=(10+Math.random()*15)+"s";
-    floco.style.animationDelay=(-Math.random()*20)+"s";
-    area.appendChild(floco);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const a=document.getElementById("neve");
+  for(let i=0;i<(innerWidth<600?16:26);i++){
+    const f=document.createElement("i"),s=2+Math.random()*4;
+    f.className="fl";
+    f.style.cssText="left:"+Math.random()*100+"%;width:"+s+"px;height:"+s+"px;animation-duration:"+(9+Math.random()*14)+"s;animation-delay:-"+Math.random()*20+"s";
+    a.appendChild(f);
   }
 })();
 </script>
 
 <script>
-/* CONFIGURAÇÃO SUPABASE */
-const SUPABASE_URL = "https://hqrtbtulzeqoylfpjmdk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_gDDVH_5-0Rr88BzvpfwgYA_N2-Pfd_n";
+const SUPABASE_URL="https://hqrtbtulzeqoylfpjmdk.supabase.co";
+const SUPABASE_KEY="sb_publishable_gDDVH_5-0Rr88BzvpfwgYA_N2-Pfd_n";
+/* E-mails que veem o botão do painel ADM (só esconde o botão; a proteção real é no admn.html e no Supabase) */
+const ADMIN_EMAILS=[/* "seuemail@gmail.com" */];
 
-/*
-  CORREÇÃO DO LOGIN:
-  O Supabase agora identifica e processa automaticamente
-  o retorno do Google quando o usuário volta para esta página.
-*/
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth:{
-      persistSession:true,
-      autoRefreshToken:true,
-      detectSessionInUrl:true,
-      flowType:"implicit"
-    }
-  }
-);
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
+const $=id=>document.getElementById(id);
+const botaoGoogle=$("botaoGoogle"),loginStatus=$("loginStatus"),wallet=$("wallet");
 
-/* ELEMENTOS */
-const botaoGoogle=document.getElementById("botaoGoogle");
-const loginTitulo=document.getElementById("loginTitulo");
-const loginTexto=document.getElementById("loginTexto");
-const loginIcone=document.getElementById("loginIcone");
-const loginStatus=document.getElementById("loginStatus");
-const stacoinTopo=document.getElementById("stacoinTopo");
-const stacoinValor=document.getElementById("stacoinValor");
-const cadastroOverlay=document.getElementById("cadastroOverlay");
-const cadastroFormArea=document.getElementById("cadastroFormArea");
-const cadastroSucesso=document.getElementById("cadastroSucesso");
-const cadastroForm=document.getElementById("cadastroForm");
-const cadastroEmail=document.getElementById("cadastroEmail");
-const cadastroErro=document.getElementById("cadastroErro");
-const botaoCadastrar=document.getElementById("botaoCadastrar");
-const novoCodigo=document.getElementById("novoCodigo");
-const botaoContinuar=document.getElementById("botaoContinuar");
+function status(t,c){loginStatus.textContent=t;loginStatus.className="status "+(c||"")}
+function erroCad(t){const e=$("cadastroErro");e.textContent=t||"";e.style.display=t?"block":"none"}
 
-document.getElementById("botaoEmpresa").addEventListener("click",function(){
-  document.getElementById("empresaCaixa").classList.toggle("aberta");
-});
-
-/* ERROS */
-function mostrarErroCadastro(mensagem){
-  cadastroErro.textContent=mensagem;
-  cadastroErro.style.display="block";
-}
-function esconderErroCadastro(){
-  cadastroErro.textContent="";
-  cadastroErro.style.display="none";
-}
-
-/* CADASTRO */
 function abrirCadastro(user){
-  if(!user)return;
-  cadastroEmail.textContent="Conta Google: "+(user.email||"Conta conectada");
-  cadastroFormArea.style.display="block";
-  cadastroSucesso.style.display="none";
-  esconderErroCadastro();
-  cadastroOverlay.classList.add("aberto");
-  const nomeGoogle=user.user_metadata?.full_name||user.user_metadata?.name||"";
-  const campoNome=document.getElementById("cadastroNome");
-  if(nomeGoogle&&!campoNome.value)campoNome.value=nomeGoogle;
-}
-function fecharCadastro(){
-  cadastroOverlay.classList.remove("aberto");
+  $("cadastroEmail").textContent="Conta Google: "+(user.email||"Conta conectada");
+  $("cadastroFormArea").hidden=false;$("cadastroSucesso").hidden=true;erroCad("");
+  $("cadastroOverlay").classList.add("on");
+  const n=user.user_metadata?.full_name||user.user_metadata?.name||"";
+  if(n&&!$("cadastroNome").value)$("cadastroNome").value=n;
 }
 
 async function verificarCadastro(user){
-  if(!user)return null;
-
-  try{
-    const resultado=await supabaseClient.from("motoristas")
-      .select("id,codigo,nome,apelido,cargo,categoria,salario_ativo,status,user_id")
-      .eq("user_id",user.id)
-      .maybeSingle();
-
-    if(resultado.error){
-      console.error("Erro ao verificar cadastro:",resultado.error);
-      throw resultado.error;
-    }
-
-    return resultado.data||null;
-
-  }catch(erro){
-    console.error("Falha na consulta do motorista:",erro);
-    throw erro;
-  }
+  const r=await sb.from("motoristas").select("id,codigo,nome,apelido,cargo,categoria,salario_ativo,status,user_id").eq("user_id",user.id).maybeSingle();
+  if(r.error){console.error("Erro ao verificar cadastro:",r.error);throw r.error}
+  return r.data||null;
 }
 
-/* CRIAR SANTA LUZIA ID */
-cadastroForm.addEventListener("submit",async function(event){
-  event.preventDefault();
-  esconderErroCadastro();
+function cadastroConcluido(codigo,titulo,texto){
+  $("novoCodigo").textContent=codigo||"SEM CÓDIGO";
+  $("cadastroSucessoTitulo").textContent=titulo;
+  $("cadastroSucessoTexto").textContent=texto;
+  $("cadastroFormArea").hidden=true;$("cadastroSucesso").hidden=false;
+}
 
-  const nome=document.getElementById("cadastroNome").value.trim();
-  const apelido=document.getElementById("cadastroApelido").value.trim();
-  const cargo=document.getElementById("cadastroCargo").value.trim();
-  const categoria=document.getElementById("cadastroCategoria").value.trim();
-
-  if(!nome||!apelido||!cargo||!categoria){
-    mostrarErroCadastro("Preencha todos os campos para continuar.");
-    return;
-  }
-
-  botaoCadastrar.disabled=true;
-  botaoCadastrar.textContent="VERIFICANDO SEU ID...";
-
+$("cadastroForm").addEventListener("submit",async e=>{
+  e.preventDefault();erroCad("");
+  const nome=$("cadastroNome").value.trim(),apelido=$("cadastroApelido").value.trim(),cargo=$("cadastroCargo").value.trim(),categoria=$("cadastroCategoria").value.trim();
+  if(!nome||!apelido||!cargo||!categoria){erroCad("Preencha todos os campos para continuar.");return}
+  const b=$("botaoCadastrar");b.disabled=true;b.textContent="Verificando seu ID...";
   try{
-    const sessao=await supabaseClient.auth.getSession();
-    const user=sessao.data?.session?.user;
-
-    if(!user){
-      throw new Error("Sua sessão expirou. Entre novamente com o Google.");
+    const s=await sb.auth.getSession(),user=s.data?.session?.user;
+    if(!user)throw new Error("Sua sessão expirou. Entre novamente com o Google.");
+    const ex=await verificarCadastro(user);
+    if(ex){cadastroConcluido(ex.codigo,"Você já possui um Santa Luzia ID!","Este ID já está vinculado à sua conta Google.");return}
+    b.textContent="Criando seu ID...";
+    const r=await sb.rpc("criar_meu_cadastro",{p_nome:nome,p_apelido:apelido,p_cargo:cargo,p_categoria:categoria});
+    if(r.error){
+      const dep=await verificarCadastro(user);
+      if(dep){cadastroConcluido(dep.codigo,"Você já possui um Santa Luzia ID!","Seu ID já estava vinculado a esta conta.");return}
+      throw r.error;
     }
-
-    const cadastroExistente=await verificarCadastro(user);
-
-    if(cadastroExistente){
-      mostrarCadastroConcluido(
-        cadastroExistente.codigo,
-        "Você já possui um Santa Luzia ID!",
-        "Este ID já está vinculado à sua conta Google."
-      );
-      return;
-    }
-
-    botaoCadastrar.textContent="CRIANDO SEU ID...";
-
-    const resultado=await supabaseClient.rpc("criar_meu_cadastro",{
-      p_nome:nome,
-      p_apelido:apelido,
-      p_cargo:cargo,
-      p_categoria:categoria
-    });
-
-    if(resultado.error){
-      const cadastroDepoisDoErro=await verificarCadastro(user);
-
-      if(cadastroDepoisDoErro){
-        mostrarCadastroConcluido(
-          cadastroDepoisDoErro.codigo,
-          "Você já possui um Santa Luzia ID!",
-          "Seu ID já estava vinculado a esta conta."
-        );
-        return;
-      }
-
-      throw resultado.error;
-    }
-
-    const dados=resultado.data;
-
-    if(!dados||!dados.sucesso){
-      throw new Error("O cadastro não foi concluído. Verifique a função do banco.");
-    }
-
-    mostrarCadastroConcluido(
-      dados.codigo,
-      dados.ja_existia?"Você já possui um Santa Luzia ID!":"Cadastro concluído!",
-      dados.ja_existia
-        ?"Este ID já estava vinculado à sua conta."
-        :"Seu Santa Luzia ID foi criado com sucesso."
-    );
-
-  }catch(erro){
-    console.error("Erro no cadastro:",erro);
-    mostrarErroCadastro(erro.message||"Não foi possível criar seu ID.");
-
-  }finally{
-    botaoCadastrar.disabled=false;
-    botaoCadastrar.textContent="🪪 CRIAR MEU SANTA LUZIA ID";
-  }
+    const d=r.data;
+    if(!d||!d.sucesso)throw new Error("O cadastro não foi concluído. Verifique a função do banco.");
+    cadastroConcluido(d.codigo,d.ja_existia?"Você já possui um Santa Luzia ID!":"Cadastro concluído!",d.ja_existia?"Este ID já estava vinculado à sua conta.":"Seu Santa Luzia ID foi criado com sucesso.");
+  }catch(err){
+    console.error("Erro no cadastro:",err);erroCad(err.message||"Não foi possível criar seu ID.");
+  }finally{b.disabled=false;b.textContent="Criar meu Santa Luzia ID"}
 });
 
-function mostrarCadastroConcluido(codigo,titulo,texto){
-  novoCodigo.textContent=codigo||"SEM CÓDIGO";
-  document.getElementById("cadastroSucessoTitulo").textContent=titulo;
-  document.getElementById("cadastroSucessoTexto").textContent=texto;
-
-  cadastroFormArea.style.display="none";
-  cadastroSucesso.style.display="block";
-
-  loginStatus.textContent="✓ Santa Luzia ID • "+(codigo||"ID");
-  loginStatus.className="login-status login-ok";
-}
-
-/* CONTINUAR */
-botaoContinuar.addEventListener("click",async function(){
-  fecharCadastro();
-
-  const resultado=await supabaseClient.auth.getSession();
-  const user=resultado.data?.session?.user;
-
-  if(user){
-    await mostrarUsuario(user);
-  }
+$("botaoContinuar").addEventListener("click",async()=>{
+  $("cadastroOverlay").classList.remove("on");
+  const r=await sb.auth.getSession();
+  if(r.data?.session?.user)await mostrarUsuario(r.data.session.user);
 });
 
-/* STACOIN */
-async function carregarStacoin(user){
-  if(!user){
-    stacoinTopo.style.display="none";
-    return;
-  }
-
+async function carregarStacoin(m){
   try{
-    const motoristaResultado=await supabaseClient.from("motoristas")
-      .select("id")
-      .eq("user_id",user.id)
-      .maybeSingle();
-
-    if(motoristaResultado.error)throw motoristaResultado.error;
-
-    if(!motoristaResultado.data){
-      stacoinTopo.style.display="none";
-      return;
-    }
-
-    const carteiraResultado=await supabaseClient.from("stacoin_carteiras")
-      .select("saldo")
-      .eq("motorista_id",motoristaResultado.data.id)
-      .maybeSingle();
-
-    if(carteiraResultado.error)throw carteiraResultado.error;
-
-    const saldo=carteiraResultado.data?.saldo||0;
-
-    stacoinValor.textContent=Number(saldo).toLocaleString("pt-BR");
-    stacoinTopo.style.display="flex";
-
-  }catch(erro){
-    console.error("Erro ao carregar STACOIN:",erro);
-    stacoinTopo.style.display="none";
-  }
+    const r=await sb.from("stacoin_carteiras").select("saldo").eq("motorista_id",m.id).maybeSingle();
+    if(r.error)throw r.error;
+    $("stacoinValor").textContent=Number(r.data?.saldo||0).toLocaleString("pt-BR");
+  }catch(err){console.error("Erro ao carregar STACOIN:",err);$("stacoinValor").textContent="-"}
 }
 
-/* USUÁRIO */
 async function mostrarUsuario(user){
+  wallet.classList.remove("load");
+  $("wBot").hidden=true;$("admBox").hidden=true;
   if(!user){
-    loginIcone.textContent="👤";
-    loginTitulo.textContent="Acesse sua conta";
-    loginTexto.textContent="Entre com sua conta Google";
-
-    botaoGoogle.textContent="Entrar com Google";
-    botaoGoogle.className="botao-google";
-    botaoGoogle.disabled=false;
-    botaoGoogle.dataset.logado="false";
-
-    loginStatus.textContent="";
-    loginStatus.className="login-status";
-
-    stacoinTopo.style.display="none";
-    return;
+    $("wAvatar").textContent="SL";
+    $("loginTitulo").textContent="Acesse sua conta";
+    $("loginTexto").textContent="Entre com sua conta Google";
+    botaoGoogle.textContent="Entrar com Google";botaoGoogle.className="btn";
+    botaoGoogle.disabled=false;botaoGoogle.dataset.logado="false";
+    status("");return;
   }
-
   const nome=user.user_metadata?.full_name||user.user_metadata?.name||"Usuário";
-
-  loginIcone.textContent="👤";
-  loginTitulo.textContent="Olá, "+nome;
-  loginTexto.textContent=user.email||"";
-
-  botaoGoogle.textContent="Sair";
-  botaoGoogle.className="botao-sair";
-  botaoGoogle.disabled=false;
-  botaoGoogle.dataset.logado="true";
-
-  loginStatus.textContent="Verificando seu Santa Luzia ID...";
-  loginStatus.className="login-status";
-
+  $("wAvatar").textContent=nome.trim().charAt(0).toUpperCase()||"U";
+  $("loginTitulo").textContent="Olá, "+nome;
+  $("loginTexto").textContent=user.email||"";
+  botaoGoogle.textContent="Sair";botaoGoogle.className="btn out";
+  botaoGoogle.disabled=false;botaoGoogle.dataset.logado="true";
+  $("admBox").hidden=!ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((user.email||"").toLowerCase());
+  status("Verificando seu Santa Luzia ID...");
   try{
-    const motorista=await verificarCadastro(user);
-
-    if(!motorista){
-      loginStatus.textContent="🆔 Complete seu cadastro para criar seu Santa Luzia ID.";
-      loginStatus.className="login-status";
-      abrirCadastro(user);
-      return;
-    }
-
-    loginStatus.textContent="✓ Conta conectada • "+motorista.codigo;
-    loginStatus.className="login-status login-ok";
-
-    await carregarStacoin(user);
-
-  }catch(erro){
-    console.error("Erro ao carregar os dados do usuário:",erro);
-
-    loginStatus.textContent="Não foi possível verificar seu cadastro. Tente novamente.";
-    loginStatus.className="login-status login-erro";
+    const m=await verificarCadastro(user);
+    if(!m){status("Complete seu cadastro para criar seu Santa Luzia ID.");abrirCadastro(user);return}
+    $("loginTitulo").textContent="Olá, "+(m.apelido||nome);
+    $("loginTexto").textContent=m.cargo||user.email||"";
+    $("wId").textContent=m.codigo||"-";$("wCnh").textContent=m.categoria||"-";
+    $("wBot").hidden=false;status("");
+    carregarStacoin(m);
+  }catch(err){
+    console.error("Erro ao carregar os dados do usuário:",err);
+    status("Não foi possível verificar seu cadastro. Tente novamente.","er");
   }
 }
 
-/* LOGIN GOOGLE */
 async function entrarGoogle(){
-  botaoGoogle.disabled=true;
-  botaoGoogle.textContent="Abrindo Google...";
-  loginStatus.textContent="Abrindo login do Google...";
-  loginStatus.className="login-status";
-
+  botaoGoogle.disabled=true;botaoGoogle.textContent="Abrindo Google...";status("Abrindo login do Google...");
   try{
-    const resultado=await supabaseClient.auth.signInWithOAuth({
-      provider:"google",
-      options:{
-        redirectTo:"https://santaluziatomates-dotcom.github.io/Santa-Luzia-Central/"
-      }
-    });
-
-    if(resultado.error){
-      throw resultado.error;
-    }
-
-  }catch(erro){
-    console.error("Erro no login:",erro);
-
-    loginStatus.textContent="❌ "+(erro.message||"Não foi possível iniciar o login.");
-    loginStatus.className="login-status login-erro";
-
-    botaoGoogle.disabled=false;
-    botaoGoogle.textContent="Entrar com Google";
+    const r=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:"https://santaluziatomates-dotcom.github.io/Santa-Luzia-Central/"}});
+    if(r.error)throw r.error;
+  }catch(err){
+    console.error("Erro no login:",err);
+    status(err.message||"Não foi possível iniciar o login.","er");
+    botaoGoogle.disabled=false;botaoGoogle.textContent="Entrar com Google";
   }
 }
 
-/* BOTÃO LOGIN / SAIR */
-botaoGoogle.addEventListener("click",async function(){
+botaoGoogle.addEventListener("click",async()=>{
   if(botaoGoogle.dataset.logado==="true"){
     botaoGoogle.disabled=true;
-
     try{
-      const resultado=await supabaseClient.auth.signOut();
-
-      if(resultado.error){
-        throw resultado.error;
-      }
-
+      const r=await sb.auth.signOut();
+      if(r.error)throw r.error;
       mostrarUsuario(null);
-
-    }catch(erro){
-      console.error("Erro ao sair:",erro);
-
-      loginStatus.textContent="Não foi possível sair da conta.";
-      loginStatus.className="login-status login-erro";
-
-      botaoGoogle.disabled=false;
+    }catch(err){
+      console.error("Erro ao sair:",err);
+      status("Não foi possível sair da conta.","er");botaoGoogle.disabled=false;
     }
-
     return;
   }
-
   await entrarGoogle();
 });
 
-/*
-  MONITORAMENTO DA AUTENTICAÇÃO:
-  O Supabase avisa quando o usuário entra ou sai.
-*/
-supabaseClient.auth.onAuthStateChange((evento,sessao)=>{
-  if(evento==="SIGNED_IN"&&sessao?.user){
-    setTimeout(()=>{
-      mostrarUsuario(sessao.user);
-    },0);
-  }
-
-  if(evento==="SIGNED_OUT"){
-    setTimeout(()=>{
-      mostrarUsuario(null);
-    },0);
-  }
+sb.auth.onAuthStateChange((ev,sess)=>{
+  if(ev==="SIGNED_IN"&&sess?.user)setTimeout(()=>mostrarUsuario(sess.user),0);
+  if(ev==="SIGNED_OUT")setTimeout(()=>mostrarUsuario(null),0);
 });
 
-/* INICIALIZAÇÃO DA CENTRAL */
-(async function iniciarCentral(){
+(async function iniciar(){
   try{
-    botaoGoogle.disabled=true;
-    botaoGoogle.textContent="Verificando...";
-
-    const resultado=await supabaseClient.auth.getSession();
-
-    if(resultado.error){
-      throw resultado.error;
-    }
-
-    const user=resultado.data?.session?.user;
-
-    if(user){
-      await mostrarUsuario(user);
-    }else{
-      mostrarUsuario(null);
-    }
-
-  }catch(erro){
-    console.error("Erro ao iniciar a Santa Luzia Central:",erro);
-
-    mostrarUsuario(null);
-
-    loginStatus.textContent="Não foi possível verificar sua conta. Tente entrar novamente.";
-    loginStatus.className="login-status login-erro";
-
-  }finally{
-    botaoGoogle.disabled=false;
+    const r=await sb.auth.getSession();
+    if(r.error)throw r.error;
+    await mostrarUsuario(r.data?.session?.user||null);
+  }catch(err){
+    console.error("Erro ao iniciar a Santa Luzia Central:",err);
+    await mostrarUsuario(null);
+    status("Não foi possível verificar sua conta. Tente entrar novamente.","er");
   }
 })();
 </script>
