@@ -71,13 +71,17 @@ h3:before{content:"✦ ";color:#f3cf7a}
 #festa{width:100%;margin-top:12px;font-size:15px;padding:15px}
 .confete{position:fixed;top:-12px;width:8px;height:14px;z-index:50;pointer-events:none;animation:cai 3s linear forwards}
 @keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
+/* logos redondas */
+.logo-redonda{display:block;width:84px;height:84px;margin:0 auto;border-radius:50%;box-shadow:0 0 0 5px #f3cf7a55,0 0 34px #f3cf7a99}
+.logo-redonda .logo{display:block;width:128px;height:128px;max-width:none;margin:-22px;padding:0;border:0;background:none;box-shadow:none;border-radius:0;clip-path:circle(31.5%)}
+.stacoin img{width:32px;height:32px;clip-path:circle(43%)}
 </style>
 </head>
 <body>
 <header>
   <canvas id="fogos" aria-hidden="true"></canvas>
   <a href="loja.html" class="stacoin" id="stacoinTopo"><img src="stacoin.png" alt="STACOIN"><span><b id="stacoinValor">0</b><br>STACOIN</span></a>
-  <img class="logo" src="Background Eraser.png" alt="Santa Luzia Tomates">
+  <span class="logo-redonda"><img class="logo" src="Background Eraser.png" alt="Santa Luzia Tomates"></span>
   <h1>SANTA LUZIA CENTRAL</h1>
   <p class="selo">Feliz Ano Novo 2027 ✨</p>
 </header>
