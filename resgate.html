@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160c12">
+<title>Evento de Ano Novo • Santa Luzia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:radial-gradient(#ffffff44 1px,transparent 1.5px) 0 0/90px 110px,#110b10;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 14px 40px;text-align:center}
+main{max-width:720px;margin:auto}
+h1,h2,h3{font-family:Unbounded,Arial,sans-serif}
+.voltar{display:block;text-align:left;color:#f3cf7a;text-decoration:none;padding:8px 0;font-weight:bold}
+h1{font-size:25px;margin:12px 0}
+h1 span{display:block;background:#b51f2b;border-radius:10px;padding:8px;margin-top:6px;box-shadow:0 0 24px #e0303f88}
+p{font-size:13px;color:#d8cbd2;line-height:1.5}
+#contagem{font-family:Unbounded,Arial,sans-serif;color:#f3cf7a;margin:14px 0;font-size:15px}
+.skins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.skin{border:2px solid var(--cor);border-radius:18px;padding:10px;background:#1b1219;box-shadow:0 0 16px #0008}
+.skin:first-child{grid-column:1/-1}
+.skin img{width:100%;height:230px;object-fit:contain;border-radius:12px;background:#222}
+.skin h3{font-size:15px;margin:9px 0 4px;color:var(--cor)}
+.skin p{font-size:11px;min-height:34px}
+button{width:100%;border:0;border-radius:12px;padding:13px;margin-top:8px;font-weight:bold;background:#c4202d;color:#fff;cursor:pointer}
+code{display:block;margin-top:8px;padding:9px;border:1px dashed var(--cor);border-radius:10px;font:bold 14px monospace;word-break:break-all;user-select:all}
+.passos{border:1px solid #f3cf7a66;border-radius:18px;padding:16px;background:#1b1219;text-align:left}
+.passos h2{font-size:15px;color:#f3cf7a;margin-bottom:8px}
+.confete{position:fixed;top:-12px;width:8px;height:14px;z-index:9;pointer-events:none;animation:cai 3s linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<main>
+<a class="voltar" href="index.html">← Voltar pra Central</a>
+<h1>EVENTO DE <span>ANO NOVO</span></h1>
+<p>🥂 Skins exclusivas Santa Luzia. Escolha sua cor e entre em 2027 no estilo! 🪅</p>
+<div id="contagem"></div>
+<div class="skins" id="skins"></div>
+<section class="passos">
+<h2>Como usar</h2>
+<p>1. Toque em <b>Resgatar</b> na cor que quiser.<br>2. Copie o código.<br>3. Cole no jogo e apareça no evento com a sua skin.</p>
+</section>
+<p style="margin-top:18px">Que 2027 venha com saúde, paz e estrada boa pra família Santa Luzia! 🎆</p>
+</main>
+<script>
+const SKINS=[
+  ["branco","Branca","#ffffff","Paz e um novo começo","BGNQ6Aj.jpeg"],
+  ["amarelo","Amarela","#ffd84d","Prosperidade e dinheiro","HrW4Rvs.jpeg"],
+  ["vermelho","Vermelha","#ff5d66","Amor e paixão","qyI67BV.jpeg"],
+  ["verde","Verde","#55dc8b","Esperança e saúde","Scf0wEz.jpeg"],
+  ["azul","Azul","#6aa8ff","Tranquilidade e harmonia","yTpsmAD.jpeg"]
+];
+function festejar(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  for(let i=0;i<60;i++){
+    const e=document.createElement("i");e.className="confete";
+    e.style.left=Math.random()*100+"%";
+    e.style.background=["#f3cf7a","#ff5d66","#6aa8ff","#55dc8b","#fff"][i%5];
+    e.style.animationDelay=Math.random()+"s";
+    document.body.appendChild(e);setTimeout(()=>e.remove(),4200);
+  }
+}
+for(const [id,nome,cor,texto,codigo] of SKINS){
+  const c=document.createElement("article");
+  c.className="skin";c.style.setProperty("--cor",cor);
+  c.innerHTML=`<img src="skin-${id}.jpg" alt="Skin ${nome}"><h3>${nome}</h3><p>${texto}</p><button type="button">Resgatar</button>`;
+  const b=c.querySelector("button");
+  let aberto=false;
+  b.onclick=()=>{
+    if(!aberto){
+      aberto=true;
+      const el=document.createElement("code");el.textContent=codigo;b.before(el);
+      b.textContent="📋 Copiar código";festejar();return;
+    }
+    navigator.clipboard.writeText(codigo)
+      .then(()=>b.textContent="✓ Copiado!")
+      .catch(()=>b.textContent="Segure no código pra copiar");
+  };
+  document.getElementById("skins").appendChild(c);
+}
+const d=Math.ceil((new Date(2027,0,1)-new Date())/864e5);
+document.getElementById("contagem").textContent=d>0?(d===1?"Falta 1 dia para 2027!":"Faltam "+d+" dias para 2027!"):"Feliz 2027! 🎆";
+</script>
+</body>
+</html>
