@@ -64,7 +64,7 @@ function festejar(){
 for(const [id,nome,cor,texto,codigo] of SKINS){
   const c=document.createElement("article");
   c.className="skin";c.style.setProperty("--cor",cor);
-  c.innerHTML=`<img src="skin-${id}.jpg" alt="Skin ${nome}"><h3>${nome}</h3><p>${texto}</p><button type="button">Resgatar</button>`;
+  c.innerHTML=`<img src="IMG_${({branco:9131,amarelo:9132,vermelho:9133,verde:9134,azul:9135})[id]}.jpeg" alt="Skin ${nome}"><h3>${nome}</h3><p>${texto}</p><button type="button">Resgatar</button>`;
   const b=c.querySelector("button");
   let aberto=false;
   b.onclick=()=>{
